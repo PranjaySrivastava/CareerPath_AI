@@ -5,9 +5,10 @@
 
 ---
 
-## Working Demo Video (Mandatory)
+## Working Demo Video & Live App
 
 - **Screen Recording (Google Drive):** [Watch CareerPath AI Demo Video](https://drive.google.com/file/d/1kLM0RO6zUQbra_IhDJtAV_VmjDDnLSQJ/view?usp=sharing) (`https://drive.google.com/file/d/1kLM0RO6zUQbra_IhDJtAV_VmjDDnLSQJ/view?usp=sharing`)
+- **Live Hosted App (Streamlit Cloud):** [careerpath-unsaidtalks.streamlit.app](https://careerpath-unsaidtalks.streamlit.app/) (`https://careerpath-unsaidtalks.streamlit.app/`)
 
 ---
 
