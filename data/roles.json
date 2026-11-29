@@ -1,0 +1,452 @@
+{
+  "metadata": {
+    "source": "O*NET 31.0 Database (USDOL/ETA), licensed under CC BY 4.0",
+    "url": "https://www.onetcenter.org/database.html",
+    "version": "1.0"
+  },
+  "roles": [
+    {
+      "id": "ai_ml_engineer",
+      "title": "AI/ML Engineer",
+      "onet_code": "15-1221.00 / 15-2051.00",
+      "source": "O*NET 31.0, CC BY 4.0",
+      "summary": "Design, train, evaluate, and deploy machine learning and LLM-powered systems for production applications.",
+      "tags": ["data", "problem solving", "numbers", "ai", "ml", "python", "research", "models"],
+      "skills": [
+        {
+          "id": "python",
+          "name": "Python & Data Libraries",
+          "weight": 3,
+          "category": "Core Programming",
+          "activity": "Practise Python data structures, NumPy/pandas pipelines, and clean modular functions.",
+          "probe_question": "Why should you avoid mutating a pandas DataFrame inside a chained slice, and how do you make preprocessing reproducible across train and test splits?",
+          "probe_hint": "Mention SettingWithCopyWarning / .copy() and fitting scalers or encoders strictly on training data before transforming validation/test splits."
+        },
+        {
+          "id": "math_stats",
+          "name": "Mathematics & Statistics",
+          "weight": 3,
+          "category": "Foundations",
+          "activity": "Review linear algebra (vectors, matrices), probability distributions, and gradient descent intuition.",
+          "probe_question": "When evaluating a fraud classifier where only 1% of transactions are positive, why is accuracy misleading and what metrics would you inspect instead?",
+          "probe_hint": "A dummy classifier gets 99% accuracy. Use Precision, Recall, F1-score, and PR-AUC."
+        },
+        {
+          "id": "data_analysis",
+          "name": "Data Cleaning & EDA",
+          "weight": 2,
+          "category": "Data Engineering",
+          "activity": "Explore messy real-world datasets, handle missing values, and document feature distributions.",
+          "probe_question": "How do you decide whether to drop, median-impute, or add a missingness indicator for null values in a tabular dataset?",
+          "probe_hint": "Check if missingness is MCAR/MAR/MNAR, inspect percentage missing, and avoid leaking target info during imputation."
+        },
+        {
+          "id": "ml_basics",
+          "name": "Machine Learning Fundamentals",
+          "weight": 3,
+          "category": "Modeling",
+          "activity": "Train baseline regression/classification models in scikit-learn, tune hyperparameters, and diagnose overfitting.",
+          "probe_question": "Your training accuracy is 98% while validation accuracy is 71%. What are three concrete steps you would take next?",
+          "probe_hint": "Increase regularization, gather more data / augment, reduce model complexity or feature leakage, and use cross-validation."
+        },
+        {
+          "id": "deep_learning_llm",
+          "name": "Deep Learning & LLM APIs",
+          "weight": 2,
+          "category": "Applied AI",
+          "activity": "Build prompt-engineered or RAG pipelines with structured JSON output validation and evals.",
+          "probe_question": "How do you prevent an LLM API integration from breaking downstream code when the model returns malformed JSON or hallucinated fields?",
+          "probe_hint": "Use low temperature, schema validation (Pydantic/JSON schema), retry logic, and deterministic fallbacks."
+        },
+        {
+          "id": "git",
+          "name": "Version Control (Git) & Packaging",
+          "weight": 1,
+          "category": "Engineering Practices",
+          "activity": "Structure repositories cleanly with virtual environments, requirements files, and reproducible commits.",
+          "probe_question": "How do you keep API keys out of a public ML repository while ensuring collaborators can still run your code?",
+          "probe_hint": "Put secrets in .env (listed in .gitignore), provide .env.example, and load via environment variables."
+        }
+      ],
+      "projects": [
+        {
+          "id": "aiml_p1",
+          "title": "Python Exploratory Data Analyzer",
+          "spec": "Build a clean CLI/notebook pipeline that ingests a CSV, handles missing values, and exports summary charts.",
+          "deliverable": "GitHub repo with reproducible notebook + unit-tested cleaning script.",
+          "skills_covered": ["python", "math_stats", "git"]
+        },
+        {
+          "id": "aiml_p2",
+          "title": "Customer Churn Predictor & Error Analysis",
+          "spec": "Train and compare logistic regression vs gradient boosting with cross-validation and PR-AUC evaluation.",
+          "deliverable": "Model card documenting baseline vs tuned metrics and top error cases.",
+          "skills_covered": ["data_analysis", "ml_basics"]
+        },
+        {
+          "id": "aiml_p3",
+          "title": "Schema-Validated AI Study Assistant",
+          "spec": "Create a small LLM-powered extractor that converts study notes into validated JSON flashcards with a fallback mode.",
+          "deliverable": "Working demo app with prompt constants, schema checks, and 5 test cases.",
+          "skills_covered": ["deep_learning_llm", "python"]
+        },
+        {
+          "id": "aiml_p4",
+          "title": "End-to-End Deployed ML Capstone",
+          "spec": "Package a trained model + interactive UI with clear README, architecture diagram, and recorded demo.",
+          "deliverable": "Public repo + live/local reproducible demo.",
+          "skills_covered": ["ml_basics", "deep_learning_llm", "git"]
+        }
+      ]
+    },
+    {
+      "id": "full_stack_developer",
+      "title": "Full Stack Developer",
+      "onet_code": "15-1254.00 / 15-1252.00",
+      "source": "O*NET 31.0, CC BY 4.0",
+      "summary": "Build complete web applications spanning responsive user interfaces, REST/JSON APIs, databases, and deployment.",
+      "tags": ["building apps", "design", "problem solving", "web", "frontend", "backend", "javascript", "react"],
+      "skills": [
+        {
+          "id": "html_css_js",
+          "name": "HTML, CSS & Modern JavaScript",
+          "weight": 3,
+          "category": "Frontend Core",
+          "activity": "Practise semantic HTML, responsive Flexbox/Grid layouts, and async/await fetch workflows.",
+          "probe_question": "What happens in the JavaScript event loop when an async fetch resolves while a synchronous loop is running?",
+          "probe_hint": "Microtasks/callbacks wait until the call stack clears; synchronous blocking delays promise resolution handling."
+        },
+        {
+          "id": "react_ui",
+          "name": "React & Component State",
+          "weight": 3,
+          "category": "Frontend Frameworks",
+          "activity": "Build reusable components with clean state management, form validation, and accessible UI states.",
+          "probe_question": "When would you lift state up to a parent component versus keeping it local or using URL search params?",
+          "probe_hint": "Lift when sibling components share state; use URL params for shareable/bookmarkable filters or navigation."
+        },
+        {
+          "id": "backend_apis",
+          "name": "Backend Development & REST APIs",
+          "weight": 3,
+          "category": "Backend",
+          "activity": "Design RESTful endpoints with input validation, proper HTTP status codes, and structured error handling.",
+          "probe_question": "What is the difference between 401 Unauthorized, 403 Forbidden, and 422 Unprocessable Entity in a REST API?",
+          "probe_hint": "401 = missing/invalid auth; 403 = authenticated but lacks permission; 422 = semantic validation failure on payload."
+        },
+        {
+          "id": "databases",
+          "name": "Relational & NoSQL Databases",
+          "weight": 3,
+          "category": "Data Layer",
+          "activity": "Model normalized schemas, write parameterized SQL queries, and index frequent lookups.",
+          "probe_question": "Why are parameterized queries mandatory for user-supplied filters, and how does an index speed up lookups at a write cost?",
+          "probe_hint": "Prevents SQL injection; B-tree indexes accelerate reads while adding overhead on INSERT/UPDATE."
+        },
+        {
+          "id": "auth_testing",
+          "name": "Authentication & Automated Testing",
+          "weight": 2,
+          "category": "Reliability",
+          "activity": "Add session/JWT auth checks and write integration tests for core API routes.",
+          "probe_question": "Why should passwords never be encrypted with reversible AES and instead hashed with bcrypt/Argon2?",
+          "probe_hint": "Hashing is one-way with per-user salts and configurable work factors to resist brute-force leaks."
+        },
+        {
+          "id": "git",
+          "name": "Git Workflows & Deployment",
+          "weight": 2,
+          "category": "DevOps Basics",
+          "activity": "Use feature branches, pull requests, environment configs, and deploy a full-stack app.",
+          "probe_question": "What is the risk of checking in a .env file once and deleting it in the next commit?",
+          "probe_hint": "The secret stays in git commit history; you must rotate the secret and scrub history if needed."
+        }
+      ],
+      "projects": [
+        {
+          "id": "fs_p1",
+          "title": "Responsive Component Library & Form Flow",
+          "spec": "Build an interactive multi-step form with client-side validation and clean responsive states.",
+          "deliverable": "Deployed frontend demo with keyboard-accessible navigation.",
+          "skills_covered": ["html_css_js", "react_ui"]
+        },
+        {
+          "id": "fs_p2",
+          "title": "Task & Habit REST API with SQLite/Postgres",
+          "spec": "Implement CRUD endpoints, schema validation, pagination, and clear error responses.",
+          "deliverable": "Documented API repo with automated endpoint tests.",
+          "skills_covered": ["backend_apis", "databases"]
+        },
+        {
+          "id": "fs_p3",
+          "title": "Authenticated Study Group Tracker",
+          "spec": "Connect React frontend to your backend API with login, role checks, and persistent progress.",
+          "deliverable": "Full-stack app with integration tests and seed script.",
+          "skills_covered": ["react_ui", "backend_apis", "auth_testing"]
+        },
+        {
+          "id": "fs_p4",
+          "title": "Production Capstone Web App",
+          "spec": "Deploy frontend + backend + database with CI checks, README setup, and walkthrough video.",
+          "deliverable": "Live public URL + GitHub repository.",
+          "skills_covered": ["databases", "auth_testing", "git"]
+        }
+      ]
+    },
+    {
+      "id": "data_scientist",
+      "title": "Data Scientist",
+      "onet_code": "15-2051.00",
+      "source": "O*NET 31.0, CC BY 4.0",
+      "summary": "Turn raw data into business and product decisions using statistics, SQL, experimentation, and predictive modeling.",
+      "tags": ["data", "numbers", "writing", "problem solving", "statistics", "sql", "analytics", "visualization"],
+      "skills": [
+        {
+          "id": "python_r",
+          "name": "Python (pandas, NumPy, SciPy)",
+          "weight": 3,
+          "category": "Programming",
+          "activity": "Practise vectorized transformations, joins, window aggregations, and statistical testing in Python.",
+          "probe_question": "Why is vectorized NumPy/pandas execution dramatically faster than iterating over rows with iterrows()?",
+          "probe_hint": "Vectorized operations run in contiguous C memory loops without Python per-row object/interpreter overhead."
+        },
+        {
+          "id": "sql_analytics",
+          "name": "SQL & Analytical Queries",
+          "weight": 3,
+          "category": "Data Retrieval",
+          "activity": "Master CTEs, window functions (ROW_NUMBER, LAG), cohort retention queries, and query optimization.",
+          "probe_question": "How do WHERE and HAVING differ in SQL execution order, and when would you use a window function over GROUP BY?",
+          "probe_hint": "WHERE filters rows before aggregation; HAVING filters groups after. Window functions retain row granularity."
+        },
+        {
+          "id": "stats_ab",
+          "name": "Probability, Hypothesis Testing & A/B Tests",
+          "weight": 3,
+          "category": "Statistics",
+          "activity": "Calculate sample sizes, p-values, confidence intervals, and avoid peeking bias in A/B experiments.",
+          "probe_question": "You run an A/B test and stop early as soon as p < 0.05 on day 2. Why is that result unreliable?",
+          "probe_hint": "Repeated peeking inflates false-positive (Type I) error rates; sample size must be fixed upfront or corrected sequentially."
+        },
+        {
+          "id": "ml_modeling",
+          "name": "Predictive Modeling & Feature Engineering",
+          "weight": 2,
+          "category": "Modeling",
+          "activity": "Build interpretable baselines, engineer domain features, and inspect feature importances/SHAP values.",
+          "probe_question": "Why might a simple regularized linear model outperform a deep tree ensemble on a small noisy dataset?",
+          "probe_hint": "Lower variance / fewer parameters reduce overfitting when sample count is limited."
+        },
+        {
+          "id": "storytelling_viz",
+          "name": "Data Visualization & Stakeholder Storytelling",
+          "weight": 2,
+          "category": "Communication",
+          "activity": "Craft clear decision-focused charts and executive summaries translating metrics into action.",
+          "probe_question": "When presenting model findings to non-technical product leads, what three elements belong in your opening slide?",
+          "probe_hint": "Decision/business question, quantified impact/metric with uncertainty, and concrete recommended action."
+        }
+      ],
+      "projects": [
+        {
+          "id": "ds_p1",
+          "title": "SQL Cohort Retention & Funnel Audit",
+          "spec": "Write window-function SQL queries on a public e-commerce dataset to uncover drop-off stages.",
+          "deliverable": "Annotated SQL notebook + executive insight brief.",
+          "skills_covered": ["sql_analytics", "storytelling_viz"]
+        },
+        {
+          "id": "ds_p2",
+          "title": "A/B Test Power & Simulation Toolkit",
+          "spec": "Simulate conversion experiments in Python showing power curves and false-positive rates from early stopping.",
+          "deliverable": "Interactive Streamlit or notebook simulator with clear math writeup.",
+          "skills_covered": ["python_r", "stats_ab"]
+        },
+        {
+          "id": "ds_p3",
+          "title": "Explainable Demand Forecasting Model",
+          "spec": "Engineer time-lag features, train baseline + tree models, and explain drivers clearly.",
+          "deliverable": "Reproducible repo with validation charts and residual analysis.",
+          "skills_covered": ["python_r", "ml_modeling"]
+        },
+        {
+          "id": "ds_p4",
+          "title": "Decision-Ready Product Analytics Capstone",
+          "spec": "Combine SQL extraction, statistical testing, and stakeholder dashboard into one case study.",
+          "deliverable": "Public portfolio case study with live dashboard and video.",
+          "skills_covered": ["sql_analytics", "stats_ab", "storytelling_viz"]
+        }
+      ]
+    },
+    {
+      "id": "cloud_devops_engineer",
+      "title": "Cloud & DevOps Engineer",
+      "onet_code": "15-1244.00 / 15-1252.00",
+      "source": "O*NET 31.0, CC BY 4.0",
+      "summary": "Automate infrastructure, CI/CD pipelines, container orchestration, and observability for reliable cloud software.",
+      "tags": ["building apps", "problem solving", "linux", "cloud", "docker", "automation", "infrastructure"],
+      "skills": [
+        {
+          "id": "linux_networking",
+          "name": "Linux CLI & Computer Networking",
+          "weight": 3,
+          "category": "Systems",
+          "activity": "Practise bash scripting, systemd processes, DNS, TLS, ports, and HTTP debugging with curl.",
+          "probe_question": "A web service works on localhost:8000 inside a VM but times out from outside. Name three layers you check first.",
+          "probe_hint": "Binding address (127.0.0.1 vs 0.0.0.0), host firewall/ufw, and cloud security group / ingress rules."
+        },
+        {
+          "id": "containers_docker",
+          "name": "Containers & Docker",
+          "weight": 3,
+          "category": "Runtime",
+          "activity": "Write multi-stage Dockerfiles, run docker-compose stacks, and minimize container image sizes.",
+          "probe_question": "Why do multi-stage Docker builds improve both security and deployment speed?",
+          "probe_hint": "Build compilers/dev tools stay in the builder stage, leaving a small runtime image with a tiny attack surface."
+        },
+        {
+          "id": "cicd_automation",
+          "name": "CI/CD Pipelines (GitHub Actions)",
+          "weight": 3,
+          "category": "Automation",
+          "activity": "Automate linting, unit tests, container builds, and staged deploys on pull requests.",
+          "probe_question": "Why should CI run tests on a clean container environment rather than trusting 'it passes on my laptop'?",
+          "probe_hint": "Catches missing dependencies, OS/path differences, and unpinned environment assumptions before merge."
+        },
+        {
+          "id": "cloud_iac",
+          "name": "Cloud Services & Infrastructure as Code",
+          "weight": 2,
+          "category": "Cloud",
+          "activity": "Provision reproducible cloud compute, storage, and IAM least-privilege roles using Terraform.",
+          "probe_question": "What problem does Infrastructure as Code (Terraform) solve compared to clicking through a cloud console?",
+          "probe_hint": "Versioned, peer-reviewed, repeatable environments without configuration drift."
+        },
+        {
+          "id": "monitoring_obs",
+          "name": "Logging, Metrics & Incident Response",
+          "weight": 2,
+          "category": "Reliability",
+          "activity": "Emit structured JSON logs, set health checks, and track latency/error SLIs.",
+          "probe_question": "Why are structured JSON logs superior to free-form print statements in production services?",
+          "probe_hint": "Machine-parseable fields (request_id, latency_ms, status) enable fast filtering, alerting, and correlation."
+        }
+      ],
+      "projects": [
+        {
+          "id": "cd_p1",
+          "title": "Containerized Multi-Service App",
+          "spec": "Dockerize a web API + database with multi-stage Dockerfile, health checks, and Compose.",
+          "deliverable": "Repo with one-command `docker compose up` verification.",
+          "skills_covered": ["linux_networking", "containers_docker"]
+        },
+        {
+          "id": "cd_p2",
+          "title": "Automated CI/CD Quality Gate",
+          "spec": "Configure GitHub Actions to run pytest, lint, and build/scan a Docker image on every PR.",
+          "deliverable": "Passing workflow badge + documented pipeline stages.",
+          "skills_covered": ["cicd_automation", "containers_docker"]
+        },
+        {
+          "id": "cd_p3",
+          "title": "Reproducible Cloud IaC Blueprint",
+          "spec": "Write Terraform modules for a VPC/compute/storage stack with least-privilege IAM policies.",
+          "deliverable": "Validated `terraform plan` output + architecture diagram.",
+          "skills_covered": ["cloud_iac", "linux_networking"]
+        },
+        {
+          "id": "cd_p4",
+          "title": "Observable Production Deployment",
+          "spec": "Add structured logs, `/health` endpoint, and synthetic uptime checks to your deployed service.",
+          "deliverable": "Public repo + incident runbook + demo video.",
+          "skills_covered": ["monitoring_obs", "cicd_automation"]
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity_analyst",
+      "title": "Cybersecurity Analyst",
+      "onet_code": "15-1212.00",
+      "source": "O*NET 31.0, CC BY 4.0",
+      "summary": "Protect applications, networks, and cloud identities through threat modeling, log analysis, and vulnerability remediation.",
+      "tags": ["problem solving", "writing", "security", "networks", "linux", "analysis"],
+      "skills": [
+        {
+          "id": "net_sec_basics",
+          "name": "Networking, TCP/IP & TLS Fundamentals",
+          "weight": 3,
+          "category": "Core Systems",
+          "activity": "Inspect packets, understand DNS/HTTP/TLS handshakes, and map common attack surfaces.",
+          "probe_question": "What does HTTPS protect against, and what metadata still remains visible to an observer on the network?",
+          "probe_hint": "Encrypts payload/URL path/headers; destination IP, port, SNI/DNS domain, and traffic timing remain visible."
+        },
+        {
+          "id": "appsec_owasp",
+          "name": "Application Security & OWASP Top 10",
+          "weight": 3,
+          "category": "AppSec",
+          "activity": "Audit sample apps for injection, broken access control (IDOR), XSS, and secret leaks.",
+          "probe_question": "What is an IDOR (Insecure Direct Object Reference) vulnerability and how do you fix it cleanly in an API?",
+          "probe_hint": "User modifies an object ID to access another user's data; enforce server-side ownership/authorization checks on every lookup."
+        },
+        {
+          "id": "linux_scripting",
+          "name": "Linux Hardening & Python Automation",
+          "weight": 2,
+          "category": "Engineering",
+          "activity": "Write Python log parsers, audit file permissions, and automate security hygiene checks.",
+          "probe_question": "Why should a web service run as a non-root user inside Linux or a container?",
+          "probe_hint": "Principle of least privilege limits blast radius if the application process is compromised."
+        },
+        {
+          "id": "siem_triage",
+          "name": "Log Triage & Incident Investigation",
+          "weight": 3,
+          "category": "Blue Team",
+          "activity": "Correlate authentication logs, detect brute-force or anomalous tokens, and draft incident timelines.",
+          "probe_question": "You spot 500 failed SSH logins followed by one successful login from a new IP. What are your first three triage actions?",
+          "probe_hint": "Isolate/revoke session & keys, inspect processes/persistence/logs from that IP, and preserve evidence before wiping."
+        },
+        {
+          "id": "threat_modeling",
+          "name": "Threat Modeling & Security Reporting",
+          "weight": 2,
+          "category": "Governance & Communication",
+          "activity": "Apply STRIDE to an app architecture and write clear, reproducible remediation advisories.",
+          "probe_question": "What makes a vulnerability report actionable for developers rather than noisy?",
+          "probe_hint": "Severity/impact context, minimal reproduction steps, root cause, and a concrete code-level fix."
+        }
+      ],
+      "projects": [
+        {
+          "id": "sec_p1",
+          "title": "Auth & Access Log Anomaly Parser",
+          "spec": "Build a Python script that parses auth logs, flags brute-force bursts, and outputs a structured triage summary.",
+          "deliverable": "Tested CLI tool + sample synthetic logs.",
+          "skills_covered": ["linux_scripting", "siem_triage"]
+        },
+        {
+          "id": "sec_p2",
+          "title": "OWASP Vulnerability Audit & Fix Lab",
+          "spec": "Take a purposely vulnerable demo app, document 3 flaws (SQLi/IDOR/XSS), and submit patched code.",
+          "deliverable": "Before/after diff + remediation report.",
+          "skills_covered": ["appsec_owasp", "threat_modeling"]
+        },
+        {
+          "id": "sec_p3",
+          "title": "Automated Secret & Dependency Scanner CI",
+          "spec": "Set up pre-commit/CI checks to catch leaked keys and known CVEs before code is merged.",
+          "deliverable": "Working GitHub Actions workflow + documentation.",
+          "skills_covered": ["linux_scripting", "appsec_owasp"]
+        },
+        {
+          "id": "sec_p4",
+          "title": "Full-Stack STRIDE Threat Model Capstone",
+          "spec": "Conduct a complete threat model and incident playbook for an AI or web application.",
+          "deliverable": "Published report + reproducible verification scripts.",
+          "skills_covered": ["net_sec_basics", "siem_triage", "threat_modeling"]
+        }
+      ]
+    }
+  ]
+}

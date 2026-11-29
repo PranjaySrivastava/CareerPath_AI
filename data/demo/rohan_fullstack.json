@@ -1,0 +1,31 @@
+{
+  "id": "rohan_fullstack",
+  "label": "Rohan Verma — B.Tech IT (3rd Year) · Full Stack (with Un-evidenced Claim)",
+  "summary": "Matches Hackathon Example 2: Strong HTML/CSS/JS, claimed React without evidence, missing Backend & DB.",
+  "education": "B.Tech Information Technology, 3rd Year",
+  "goals_selected": ["assess skills", "find gaps", "roadmap", "track progress"],
+  "interests": ["building apps", "design", "problem solving"],
+  "strengths_text": "Built responsive landing pages and interactive UI components in HTML, CSS, and JavaScript.",
+  "goal_role": "full_stack_developer",
+  "skills": {
+    "html_css_js": 3,
+    "react_ui": 2,
+    "backend_apis": 0,
+    "databases": 1,
+    "auth_testing": 0,
+    "git": 1
+  },
+  "evidence": [
+    {
+      "skill_id": "html_css_js",
+      "snippet": "Created a responsive college fest website with HTML5, CSS Grid, and vanilla JavaScript fetch calls",
+      "source": "pasted_resume"
+    }
+  ],
+  "sample_pasted_text": "Web Development Experience:\n- Created a responsive college fest website with HTML5, CSS Grid, and vanilla JavaScript fetch calls.\n- Collaborated with 2 teammates using Git branches and pull requests.\n- Familiar with basic SQL SELECT queries from DBMS coursework.",
+  "hours_per_week": 8,
+  "weeks": 12,
+  "projects_done": {
+    "fs_p1": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "meera_data",
+  "label": "Meera Iyer — Final Year B.Sc. · Data Scientist Pivot",
+  "summary": "Strong Math/Stats & Python with evidence, missing SQL & A/B experimentation; 1 phase done.",
+  "education": "B.Sc. Mathematics & Computing, Final Year",
+  "goals_selected": ["find gaps", "roadmap", "projects", "track progress"],
+  "interests": ["data", "numbers", "writing"],
+  "strengths_text": "Strong in probability, hypothesis testing, pandas analysis, and writing clear technical summaries.",
+  "goal_role": "data_scientist",
+  "skills": {
+    "python_r": 2,
+    "sql_analytics": 1,
+    "stats_ab": 3,
+    "ml_modeling": 1,
+    "storytelling_viz": 2
+  },
+  "evidence": [
+    {
+      "skill_id": "python_r",
+      "snippet": "Analyzed 50,000 campus transit records in pandas and SciPy to identify peak delay corridors",
+      "source": "pasted_resume"
+    },
+    {
+      "skill_id": "stats_ab",
+      "snippet": "Conducted chi-square and t-test hypothesis evaluations for my senior statistics capstone",
+      "source": "pasted_resume"
+    }
+  ],
+  "sample_pasted_text": "Data & Quantitative Experience:\n- Analyzed 50,000 campus transit records in pandas and SciPy to identify peak delay corridors.\n- Conducted chi-square and t-test hypothesis evaluations for my senior statistics capstone.\n- Published visual analytical reports explaining findings to faculty.",
+  "hours_per_week": 12,
+  "weeks": 9,
+  "projects_done": {
+    "ds_p1": true
+  }
+}
