@@ -34,10 +34,13 @@ def read_json_safe(path: Path, default: dict[str, Any]) -> tuple[dict[str, Any],
         return data, None
     except Exception:
         bak_path = path.with_suffix(path.suffix + ".bak")
-        if bak_path.exists():
-            bak_path.unlink()
-        path.rename(bak_path)
-        return dict(default), f"Corrupt {path.name} was backed up to {bak_path.name}; started fresh."
+        try:
+            if bak_path.exists():
+                bak_path.unlink()
+            path.rename(bak_path)
+            return dict(default), f"Corrupt {path.name} was backed up to {bak_path.name}; started fresh."
+        except OSError:
+            return dict(default), f"Corrupt {path.name} could not be read; started fresh."
 
 
 def save_user_state(
@@ -47,11 +50,15 @@ def save_user_state(
 ) -> None:
     """Persist local profile.json and progress.json in git-ignored data/user/."""
     target_dir = user_dir or USER_DIR
-    target_dir.mkdir(parents=True, exist_ok=True)
-    with (target_dir / "profile.json").open("w", encoding="utf-8") as f:
-        json.dump(profile, f, indent=2)
-    with (target_dir / "progress.json").open("w", encoding="utf-8") as f:
-        json.dump(progress, f, indent=2)
+    try:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        with (target_dir / "profile.json").open("w", encoding="utf-8") as f:
+            json.dump(profile, f, indent=2)
+        with (target_dir / "progress.json").open("w", encoding="utf-8") as f:
+            json.dump(progress, f, indent=2)
+    except OSError:
+        # Gracefully skip disk persistence on read-only cloud filesystems
+        pass
 
 
 def load_user_state(user_dir: Path | None = None) -> tuple[dict[str, Any], dict[str, Any], list[str]]:

@@ -91,7 +91,7 @@ def _make_client(api_key: str) -> OpenAI:
         api_key=api_key,
         timeout=REQUEST_TIMEOUT_SECONDS,
         default_headers={
-            "HTTP-Referer": "https://github.com/careerpath-ai",
+            "HTTP-Referer": os.getenv("APP_URL", "https://github.com/PranjaySrivastava/CareerPath_AI"),
             "X-Title": "CareerPath AI",
         },
     )

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import math
+import os
 from typing import Any
 
 import streamlit as st
@@ -1035,7 +1036,18 @@ def _render_progress() -> None:
             st.rerun()
 
 
+def _bridge_streamlit_secrets() -> None:
+    """Populate os.environ from st.secrets when deployed on Streamlit Community Cloud."""
+    try:
+        for key in ("OPENROUTER_API_KEY", "OPENROUTER_MODEL", "DEMO_MODE", "APP_URL"):
+            if not os.getenv(key) and key in st.secrets:
+                os.environ[key] = str(st.secrets[key])
+    except Exception:
+        pass
+
+
 def main() -> None:
+    _bridge_streamlit_secrets()
     _inject_styles()
     _init_session_state()
 
