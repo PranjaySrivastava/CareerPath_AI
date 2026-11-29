@@ -255,13 +255,20 @@ def extract_skill_evidence(
             "notice": "Could not verify verbatim snippets from the text. Use the checklist or try a clearer paste.",
         }
 
+    notice = None
+    if not valid:
+        notice = (
+            f"No skills matching {role['title']} were found in that text. "
+            "Paste projects relevant to this role or click 'Insert sample text'."
+        )
+
     return {
         "extracted": valid,
         "dropped_count": dropped,
         "used_ai": True,
         "model_used": model_used,
         "calls_used": calls_used,
-        "notice": None,
+        "notice": notice,
     }
 
 

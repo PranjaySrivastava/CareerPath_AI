@@ -489,8 +489,12 @@ def _commit_role_switch(role_id: str) -> None:
     if old_role != role_id:
         st.session_state.profile["skills"] = {}
         st.session_state.profile["evidence"] = []
+        st.session_state.profile["sample_pasted_text"] = ""
+        st.session_state.pasted_evidence_text = ""
+        st.session_state.pop("evidence_textarea", None)
         st.session_state.progress = {"goal_role": role_id, "projects": {}}
         st.session_state.extracted_candidates = []
+        st.session_state.extract_notice = None
         st.session_state.roadmap_rationales_cache = {}
         st.session_state.probe_results = {}
     st.session_state.pending_role_switch = None
