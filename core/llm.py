@@ -62,7 +62,12 @@ def is_demo_mode() -> bool:
 
 
 def get_api_key() -> str:
-    return os.getenv("OPENROUTER_API_KEY", "").strip()
+    raw = os.getenv("OPENROUTER_API_KEY", "").strip().strip('"').strip("'").strip()
+    if raw.lower().startswith("bearer "):
+        raw = raw[7:].strip().strip('"').strip("'")
+    if not raw or (raw.startswith("<") and raw.endswith(">")):
+        return ""
+    return raw
 
 
 def get_model_chain() -> list[str]:
