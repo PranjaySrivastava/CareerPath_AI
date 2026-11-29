@@ -16,7 +16,6 @@ from core.llm import (
     evaluate_interview_probe,
     extract_skill_evidence,
     generate_roadmap_rationales,
-    get_model_chain,
     is_ai_available,
 )
 from core.progress import calculate_readiness
@@ -297,7 +296,6 @@ def _render_sidebar() -> None:
         ai_ok, ai_msg = is_ai_available(st.session_state.llm_calls)
         if ai_ok:
             st.success(f"OpenRouter AI Ready · {st.session_state.llm_calls}/{MAX_SESSION_LLM_CALLS} calls")
-            st.caption(f"Primary: `{get_model_chain()[0]}`")
         else:
             st.info(ai_msg or "Offline Rule Engine Active")
 
@@ -504,8 +502,7 @@ def _render_top_roles() -> None:
     st.markdown("## S3 · Your Top 3 Recommended Roles")
     if st.session_state.ranking_used_ai:
         st.markdown(
-            f'<span class="cp-badge cp-badge-ai">Ranked with AI wording ({st.session_state.ranking_model}); '
-            f'ranking uses deterministic rules</span>',
+            '<span class="cp-badge cp-badge-ai">Ranked with AI wording; ranking uses deterministic rules</span>',
             unsafe_allow_html=True,
         )
     else:
@@ -655,10 +652,7 @@ def _render_skill_check() -> None:
                 )
 
             if st.session_state.extracted_candidates:
-                st.markdown(
-                    f"**Detected Verified Skills** "
-                    f"(`{st.session_state.extract_model}` · AI-extracted, verbatim-checked):"
-                )
+                st.markdown("**Detected Verified Skills** (AI-extracted, verbatim-checked):")
                 accepted_ids = []
                 for idx, cand in enumerate(st.session_state.extracted_candidates):
                     keep = st.checkbox(
@@ -851,7 +845,7 @@ def _render_roadmap() -> None:
     display_phases = cached_ai["phases"] if cached_ai else phases
     if cached_ai:
         st.markdown(
-            f'<span class="cp-badge cp-badge-ai">AI-generated phase rationales ({cached_ai["model"]})</span>',
+            '<span class="cp-badge cp-badge-ai">AI-generated phase rationales</span>',
             unsafe_allow_html=True,
         )
     else:
@@ -989,7 +983,7 @@ def _render_progress() -> None:
             if saved_probe["verdict"] == "Strong"
             else ("cp-badge-warn" if saved_probe["verdict"] == "Partial" else "cp-badge-missing")
         )
-        source_lbl = f"AI feedback ({saved_probe['model_used']})" if saved_probe["used_ai"] else "Offline benchmark check"
+        source_lbl = "AI feedback" if saved_probe["used_ai"] else "Offline benchmark check"
         st.markdown(
             f'<span class="cp-badge {badge_cls}">{saved_probe["verdict"]}</span> '
             f'<span class="cp-muted">{source_lbl}</span>',
